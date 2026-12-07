@@ -1,0 +1,60 @@
+{
+  "reference": "../reference/golden.png",
+  "preprocess": {
+    "blur": 5,
+    "clahe": true,
+    "clahe_clip": 2.0,
+    "clahe_grid": 8
+  },
+  "align": {
+    "mode": "orb",
+    "n_features": 3000,
+    "match_ratio": 0.75,
+    "ransac_thresh": 3.0,
+    "min_inliers": 30,
+    "max_scale_change": 0.25,
+    "max_rotation_deg": 20.0,
+    "max_perspective": 0.0005
+  },
+  "canny": {
+    "low": 50,
+    "high": 150,
+    "adaptive": true,
+    "close_kernel": 3,
+    "tolerance_px": 3
+  },
+  "bridge": {
+    "gap_inset": 2,
+    "gap_diff_level": 0.8
+  },
+  "components": [],
+  "pad_groups": [],
+  "thresholds": {
+    "coverage_min": 0.6,
+    "shape_max": 1.0,
+    "density_min": 0.4,
+    "span_min": 0.6,
+    "gap_diff_max": 0.25
+  },
+  "camera": {
+    "type": "picamera2",
+    "width": 1280,
+    "height": 960,
+    "exposure_us": 8000,
+    "analogue_gain": 1.0,
+    "colour_gains": [
+      1.8,
+      1.5
+    ],
+    "lens_position": null,
+    "device_index": 0,
+    "warmup_frames": 5,
+    "folder": "../data/images"
+  },
+  "serial": {
+    "port": "/dev/ttyACM0",
+    "baud": 115200,
+    "timeout": 1.0,
+    "boot_delay": 2.0
+  }
+}

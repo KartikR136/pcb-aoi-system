@@ -1,0 +1,8 @@
+# Laptop / development machine
+opencv-python>=4.8
+numpy>=1.24
+pyserial>=3.5
+
+# Raspberry Pi: do NOT pip-install picamera2 or opencv; use the system packages instead
+#   sudo apt install python3-opencv python3-numpy python3-picamera2 python3-serial
+# and create the venv with:  python3 -m venv --system-site-packages .venv
