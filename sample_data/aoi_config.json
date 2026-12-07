@@ -1,0 +1,312 @@
+{
+  "reference": "reference/golden.png",
+  "preprocess": {
+    "blur": 5,
+    "clahe": true,
+    "clahe_clip": 2.0,
+    "clahe_grid": 8
+  },
+  "align": {
+    "mode": "orb",
+    "n_features": 3000,
+    "match_ratio": 0.75,
+    "ransac_thresh": 3.0,
+    "min_inliers": 30,
+    "max_scale_change": 0.25,
+    "max_rotation_deg": 20.0,
+    "max_perspective": 0.0005
+  },
+  "canny": {
+    "low": 50,
+    "high": 150,
+    "adaptive": true,
+    "close_kernel": 3,
+    "tolerance_px": 3
+  },
+  "bridge": {
+    "gap_inset": 2,
+    "gap_diff_level": 0.8
+  },
+  "components": [
+    {
+      "name": "R1",
+      "roi": [
+        106,
+        105,
+        68,
+        30
+      ]
+    },
+    {
+      "name": "R2",
+      "roi": [
+        106,
+        185,
+        68,
+        30
+      ]
+    },
+    {
+      "name": "R3",
+      "roi": [
+        106,
+        265,
+        68,
+        30
+      ]
+    },
+    {
+      "name": "C1",
+      "roi": [
+        226,
+        105,
+        68,
+        30
+      ]
+    },
+    {
+      "name": "C2",
+      "roi": [
+        226,
+        185,
+        68,
+        30
+      ]
+    },
+    {
+      "name": "C3",
+      "roi": [
+        226,
+        265,
+        68,
+        30
+      ]
+    },
+    {
+      "name": "U1",
+      "roi": [
+        462,
+        188,
+        156,
+        84
+      ]
+    }
+  ],
+  "pad_groups": [
+    {
+      "name": "U1_T1-2",
+      "pads": [
+        [
+          485,
+          160,
+          14,
+          30
+        ],
+        [
+          517,
+          160,
+          14,
+          30
+        ]
+      ]
+    },
+    {
+      "name": "U1_T2-3",
+      "pads": [
+        [
+          517,
+          160,
+          14,
+          30
+        ],
+        [
+          549,
+          160,
+          14,
+          30
+        ]
+      ]
+    },
+    {
+      "name": "U1_T3-4",
+      "pads": [
+        [
+          549,
+          160,
+          14,
+          30
+        ],
+        [
+          581,
+          160,
+          14,
+          30
+        ]
+      ]
+    },
+    {
+      "name": "U1_B1-2",
+      "pads": [
+        [
+          485,
+          270,
+          14,
+          30
+        ],
+        [
+          517,
+          270,
+          14,
+          30
+        ]
+      ]
+    },
+    {
+      "name": "U1_B2-3",
+      "pads": [
+        [
+          517,
+          270,
+          14,
+          30
+        ],
+        [
+          549,
+          270,
+          14,
+          30
+        ]
+      ]
+    },
+    {
+      "name": "U1_B3-4",
+      "pads": [
+        [
+          549,
+          270,
+          14,
+          30
+        ],
+        [
+          581,
+          270,
+          14,
+          30
+        ]
+      ]
+    },
+    {
+      "name": "J1_1-2",
+      "pads": [
+        [
+          410,
+          460,
+          20,
+          20
+        ],
+        [
+          444,
+          460,
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "name": "J1_2-3",
+      "pads": [
+        [
+          444,
+          460,
+          20,
+          20
+        ],
+        [
+          478,
+          460,
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "name": "J1_3-4",
+      "pads": [
+        [
+          478,
+          460,
+          20,
+          20
+        ],
+        [
+          512,
+          460,
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "name": "J1_4-5",
+      "pads": [
+        [
+          512,
+          460,
+          20,
+          20
+        ],
+        [
+          546,
+          460,
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "name": "J1_5-6",
+      "pads": [
+        [
+          546,
+          460,
+          20,
+          20
+        ],
+        [
+          580,
+          460,
+          20,
+          20
+        ]
+      ]
+    }
+  ],
+  "thresholds": {
+    "coverage_min": 0.36,
+    "shape_max": 1000000000.0,
+    "density_min": 0.2,
+    "span_min": 0.75,
+    "gap_diff_max": 0.48
+  },
+  "camera": {
+    "type": "folder",
+    "width": 1280,
+    "height": 960,
+    "exposure_us": 8000,
+    "analogue_gain": 1.0,
+    "colour_gains": [
+      1.8,
+      1.5
+    ],
+    "lens_position": null,
+    "device_index": 0,
+    "warmup_frames": 5,
+    "folder": "images"
+  },
+  "serial": {
+    "port": "/dev/ttyACM0",
+    "baud": 115200,
+    "timeout": 1.0,
+    "boot_delay": 2.0
+  }
+}

@@ -36,6 +36,7 @@ tests/                  python -m pytest -q tests
 Laptop (development): `pip install -r requirements.txt`
 
 Raspberry Pi OS (Bookworm or later):
+
 ```bash
 sudo apt install python3-opencv python3-numpy python3-picamera2 python3-serial
 python3 -m venv --system-site-packages .venv && source .venv/bin/activate
@@ -50,23 +51,24 @@ python scripts/tune.py     --config demo/aoi_config.json --images demo/images --
 python scripts/evaluate.py --config demo/aoi_config.json --images demo/images --labels demo/labels.csv --split test --save-errors
 python scripts/run_inspection.py --config demo/aoi_config.json --camera folder:demo/images --dry-run --limit 10
 ```
+
 The synthetic board is easy, so its accuracy says nothing about your real boards. It only proves the
 software works. Your reportable number must come from your own physical test set.
 
 ## 4. Real workflow (matches the roadmap phases)
 
-| Roadmap phase | What to run |
-|---|---|
+| Roadmap phase      | What to run                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------- |
 | 1. Rig and imaging | Fix camera, jig, lighting. Edit `camera` in `config/aoi_config.json` (exposure, gains, focus). |
-| 2. Golden image | `python scripts/capture_dataset.py --golden` (one known-good board) |
-| 2. ROIs | `python scripts/select_rois.py` (needs a display) |
-| 2. Dataset | `python scripts/capture_dataset.py --out data` then label with keys g / b / m |
-| 2. Split | `python scripts/split_dataset.py --test-size 150` (**locks** the test set) |
-| 3. Tune | `python scripts/tune.py --write` (dev split only) |
-| 3. Look at errors | `python scripts/evaluate.py --split dev --save-errors`, open `results/errors_dev/` |
-| 4. Hardware | flash `firmware/aoi_reject`, then `python scripts/test_controller.py --port /dev/ttyACM0` |
-| 5. Live loop | `python scripts/run_inspection.py` |
-| 6. Final number | `python scripts/evaluate.py --split test` **once**, after everything is frozen |
+| 2. Golden image    | `python scripts/capture_dataset.py --golden` (one known-good board)                            |
+| 2. ROIs            | `python scripts/select_rois.py` (needs a display)                                              |
+| 2. Dataset         | `python scripts/capture_dataset.py --out data` then label with keys g / b / m                  |
+| 2. Split           | `python scripts/split_dataset.py --test-size 150` (**locks** the test set)                     |
+| 3. Tune            | `python scripts/tune.py --write` (dev split only)                                              |
+| 3. Look at errors  | `python scripts/evaluate.py --split dev --save-errors`, open `results/errors_dev/`             |
+| 4. Hardware        | flash `firmware/aoi_reject`, then `python scripts/test_controller.py --port /dev/ttyACM0`      |
+| 5. Live loop       | `python scripts/run_inspection.py`                                                             |
+| 6. Final number    | `python scripts/evaluate.py --split test` **once**, after everything is frozen                 |
 
 Defaults: images in `data/images`, labels in `data/labels.csv`, config in `config/aoi_config.json`.
 
@@ -84,7 +86,7 @@ design throughout; the golden image is specific to it.
 3. **Missing part** (per component ROI): `coverage` = fraction of the golden edges present in the sample
    (with a few pixels tolerance), `density_ratio` = edge count ratio, `shape_dist` = `cv2.matchShapes` on
    the largest contours. Low coverage or density, or high shape distance, means missing.
-4. **Solder bridge** (per pad pair): `span` = how much of the gap is crossed by a *new* edge contour
+4. **Solder bridge** (per pad pair): `span` = how much of the gap is crossed by a _new_ edge contour
    (an edge that is not in the golden image); `gap_diff` = fraction of gap pixels whose local contrast
    changed. A bridge crosses the gap, so span goes high.
 5. **Decision.** Any failed check, REJECT. `tune.py` fits all thresholds on the dev split by grid search
@@ -106,19 +108,21 @@ active buzzer D8, green LED D7 and red LED D6 each through 330 ohm. Tune `HOME_A
 
 ## 7. Reporting your result honestly
 
-* Fit thresholds on **dev**, run **test once**. `evaluate.py` counts test runs and warns on repeats.
-* Quote the number you measured, with the test-set size and class counts (for example "X % on a
+- Fit thresholds on **dev**, run **test once**. `evaluate.py` counts test runs and warns on repeats.
+- Quote the number you measured, with the test-set size and class counts (for example "X % on a
   150-image held-out set"), and the pass/fail precision and recall next to it.
-* Mention the limits: one board design, controlled lighting, fixed jig.
+- Mention the limits: one board design, controlled lighting, fixed jig.
 
 ## 8. Troubleshooting
 
-| Symptom | Likely cause and fix |
-|---|---|
-| Everything is `NO_BOARD` | Golden image and live image differ in focus, scale or lighting; recapture the golden image with the final rig. Lower `align.min_inliers` slightly only if the board is plain. |
-| Good boards rejected as missing | ROI too large or includes silkscreen; shrink it. Check lighting for glare. |
-| Bridges missed | Gap is too narrow in pixels; move the camera closer or raise resolution. Check `span_min` and `gap_diff_max` after tuning. |
-| Good boards flagged as bridges | Flux residue or solder balls change the gap; add such boards to the dev set so tuning sees them. |
-| `No READY reply` | Wrong port or baud, firmware not flashed, or serial permission (`dialout` group). |
-| Servo jitters or the Pi reboots | Power the servo from its own 5 V supply, common ground. |
-| Slow on the Pi | Lower `camera.width/height`; the pipeline needs only enough pixels for the narrowest gap. |
+| Symptom                         | Likely cause and fix                                                                                                                                                          |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Everything is `NO_BOARD`        | Golden image and live image differ in focus, scale or lighting; recapture the golden image with the final rig. Lower `align.min_inliers` slightly only if the board is plain. |
+| Good boards rejected as missing | ROI too large or includes silkscreen; shrink it. Check lighting for glare.                                                                                                    |
+| Bridges missed                  | Gap is too narrow in pixels; move the camera closer or raise resolution. Check `span_min` and `gap_diff_max` after tuning.                                                    |
+| Good boards flagged as bridges  | Flux residue or solder balls change the gap; add such boards to the dev set so tuning sees them.                                                                              |
+| `No READY reply`                | Wrong port or baud, firmware not flashed, or serial permission (`dialout` group).                                                                                             |
+| Servo jitters or the Pi reboots | Power the servo from its own 5 V supply, common ground.                                                                                                                       |
+| Slow on the Pi                  | Lower `camera.width/height`; the pipeline needs only enough pixels for the narrowest gap.                                                                                     |
+
+Ready-made sample images and commands: see [`sample_data/`](sample_data/README.md).
